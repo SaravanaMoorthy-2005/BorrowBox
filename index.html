@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1769aa">
+  <meta name="description" content="BorrowBox - Campus Item Sharing">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>BorrowBox</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>BorrowBox</h1>
+        <p>Campus Item Sharing</p>
+      </div>
+      <button id="installBtn" class="install-btn hidden">Install BorrowBox</button>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-page="home">Home</button>
+      <button class="nav-btn" data-page="add">Add Item</button>
+      <button class="nav-btn" data-page="borrowings">My Borrowings</button>
+      <button class="nav-btn" data-page="requests">Requests</button>
+      <button class="nav-btn" data-page="profile">Profile</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div id="message" class="message hidden" role="status"></div>
+
+    <section id="home" class="page active">
+      <div class="page-heading">
+        <div>
+          <h2>Available Items</h2>
+          <p>Find something useful from another student.</p>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <input id="searchInput" type="search" placeholder="Search items..." aria-label="Search items">
+      </div>
+
+      <div id="categoryButtons" class="categories">
+        <button class="category-btn active" data-category="All">All</button>
+        <button class="category-btn" data-category="Books">Books</button>
+        <button class="category-btn" data-category="Electronics">Electronics</button>
+        <button class="category-btn" data-category="Academic">Academic</button>
+        <button class="category-btn" data-category="Sports">Sports</button>
+        <button class="category-btn" data-category="Other">Other</button>
+      </div>
+
+      <div id="itemsList" class="items-list"></div>
+    </section>
+
+    <section id="add" class="page">
+      <div class="page-heading">
+        <h2>Add Item</h2>
+        <p>List an item that another student can borrow.</p>
+      </div>
+
+      <form id="addItemForm" class="form">
+        <label>Item Name
+          <input id="itemName" required maxlength="80">
+        </label>
+
+        <label>Category
+          <select id="itemCategory" required>
+            <option value="">Select category</option>
+            <option>Books</option>
+            <option>Electronics</option>
+            <option>Academic</option>
+            <option>Sports</option>
+            <option>Other</option>
+          </select>
+        </label>
+
+        <label>Condition
+          <select id="itemCondition" required>
+            <option value="">Select condition</option>
+            <option>New</option>
+            <option>Good</option>
+            <option>Used</option>
+          </select>
+        </label>
+
+        <label>Location
+          <input id="itemLocation" required maxlength="60" placeholder="Example: CSE Block">
+        </label>
+
+        <label>Available Days
+          <input id="availableDays" type="number" min="1" max="365" required>
+        </label>
+
+        <button class="primary-btn" type="submit">Add Item</button>
+      </form>
+    </section>
+
+    <section id="borrowings" class="page">
+      <div class="page-heading">
+        <h2>My Borrowings</h2>
+        <p>Items you have borrowed from other students.</p>
+      </div>
+      <div id="borrowingsList"></div>
+    </section>
+
+    <section id="requests" class="page">
+      <div class="page-heading">
+        <h2>Requests</h2>
+        <p>Borrow requests received for your items.</p>
+      </div>
+      <div id="requestsList"></div>
+    </section>
+
+    <section id="profile" class="page">
+      <div class="page-heading">
+        <h2>Profile</h2>
+        <p>Your BorrowBox account.</p>
+      </div>
+
+      <div class="profile-box">
+        <p><strong>Name:</strong> <span id="profileName"></span></p>
+        <p><strong>Department:</strong> <span id="profileDepartment"></span></p>
+        <p><strong>Year:</strong> <span id="profileYear"></span></p>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <strong id="itemsListedStat">0</strong>
+          <span>Items Listed</span>
+        </div>
+        <div class="stat">
+          <strong id="itemsBorrowedStat">0</strong>
+          <span>Items Borrowed</span>
+        </div>
+        <div class="stat">
+          <strong id="itemsReturnedStat">0</strong>
+          <span>Items Returned</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-box">
+      <button id="closeModal" class="close-btn" aria-label="Close">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
